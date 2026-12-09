@@ -31,8 +31,10 @@ export function PageTransition({ children }: { children: ReactNode }) {
   useEffect(() => trackArrivals(), []);
 
   return (
-    <div key={sheetKey(pathname)} id="main" className="sheet-change">
+    // <main>, not a div: the skip link already pointed here, but without the
+    // landmark a screen reader's "jump to main" had nowhere to go.
+    <main key={sheetKey(pathname)} id="main" className="sheet-change">
       {children}
-    </div>
+    </main>
   );
 }

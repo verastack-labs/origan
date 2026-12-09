@@ -179,32 +179,36 @@ export function TrajectoryChart() {
           </div>
         </div>
 
-        <table className="sr-only">
-          <caption>{analyticsPage.trajectory.caption}, illustrative data</caption>
-          <thead>
-            <tr>
-              <th scope="col">Semester</th>
-              {series.map((s) => (
-                <th key={s.key} scope="col">
-                  {s.label}
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {series[0].values.map((_, i) => (
-              <tr key={i}>
-                <th scope="row">Semester {i + 1}</th>
+        {/* The wrapper is what hides it: sr-only on a table is ignored for width,
+            so the table still pushed the page 7px wider than a 375px phone. */}
+        <div className="sr-only">
+          <table>
+            <caption>{analyticsPage.trajectory.caption}, illustrative data</caption>
+            <thead>
+              <tr>
+                <th scope="col">Semester</th>
                 {series.map((s) => (
-                  <td key={s.key}>
-                    {s.values[i]}
-                    {unit}
-                  </td>
+                  <th key={s.key} scope="col">
+                    {s.label}
+                  </th>
                 ))}
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {series[0].values.map((_, i) => (
+                <tr key={i}>
+                  <th scope="row">Semester {i + 1}</th>
+                  {series.map((s) => (
+                    <td key={s.key}>
+                      {s.values[i]}
+                      {unit}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </div>
     </ChartFrame>
   );
@@ -268,7 +272,13 @@ export function TopicGrid() {
 
   return (
     <ChartFrame caption={caption}>
-      <div className="overflow-x-auto px-[clamp(12px,2.6vw,28px)] py-5">
+      {/* Focusable so the keyboard can scroll it sideways on a narrow screen. */}
+      <div
+        className="overflow-x-auto px-[clamp(12px,2.6vw,28px)] py-5"
+        tabIndex={0}
+        role="region"
+        aria-label="Topics covered by year"
+      >
         <table className="w-full min-w-[320px] border-separate border-spacing-[3px] text-left">
           <thead>
             <tr>

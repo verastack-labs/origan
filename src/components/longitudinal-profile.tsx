@@ -144,7 +144,10 @@ export function LongitudinalProfile() {
         ref={svgRef}
         className="block h-auto w-full"
         viewBox={`0 0 ${VIEW.width} ${VIEW.height}`}
-        role="img"
+        // A group rather than an img: the eight semester buttons inside are
+        // real controls, and children of role="img" are hidden from assistive
+        // technology, so a screen reader could not reach them.
+        role="group"
         aria-label="A rising ground profile across eight semesters, with benchmark markers on each year boundary."
         // Pointer events rather than mouse ones, so a touch that lands on the
         // drawing pauses it too. Capture on focus, because the thing being
@@ -290,7 +293,7 @@ export function LongitudinalProfile() {
             tabIndex={0}
             aria-label={`Semester ${i + 1}, ${s.title}`}
             aria-pressed={selected === i}
-            className="cursor-pointer outline-none"
+            className="group cursor-pointer outline-none"
             onClick={() => choose(i)}
             onKeyDown={(e) => {
               if (e.key === "Enter" || e.key === " ") {
@@ -306,7 +309,9 @@ export function LongitudinalProfile() {
               height={g.plot.height}
               fill={selected === i ? "var(--color-survey)" : "transparent"}
               fillOpacity={selected === i ? 0.07 : 0}
-              className="hover:fill-survey hover:fill-opacity-[0.07]"
+              // outline-none on the group removed the only focus indicator, so
+              // the zone draws its own ring when it has keyboard focus.
+              className="hover:fill-survey hover:fill-opacity-[0.07] group-focus-visible:stroke-survey group-focus-visible:[stroke-width:2]"
             />
             <text
               x={g.centres[i]}

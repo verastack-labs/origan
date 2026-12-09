@@ -267,7 +267,7 @@ export function ResourceSearch({
         <label htmlFor={inputId} className="sr-only">
           Search courses, languages and lessons
         </label>
-        <div className="group flex items-center gap-3 rounded-panel border border-line bg-panel px-4 transition-colors duration-200 focus-within:border-survey-2 hover:border-survey-2">
+        <div className="group flex items-center gap-3 rounded-panel border border-line bg-panel px-4 transition-colors duration-200 hover:border-survey-2 focus-within:border-survey focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-survey">
           <Search aria-hidden="true" strokeWidth={1.75} className="size-[18px] shrink-0 text-fg-3" />
           <input
             ref={inputRef}
